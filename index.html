@@ -111,6 +111,7 @@
         <li><a href="#sec-5" class="toc-link">5. Con Quién Compartimos Datos</a></li>
         <li><a href="#sec-6" class="toc-link">6. Almacenamiento y Tecnologías</a></li>
         <li><a href="#sec-7" class="toc-link">7. Plazos de Conservación</a></li>
+        <li><a href="#solicitud-eliminacion" class="toc-link">Eliminación de Cuenta</a></li>
         <li><a href="#sec-8" class="toc-link">8. Medidas de Seguridad</a></li>
         <li><a href="#sec-9" class="toc-link">9. Derechos del Usuario (ARCO)</a></li>
         <li><a href="#sec-10" class="toc-link">10. Privacidad de Menores (COPPA)</a></li>
@@ -132,13 +133,13 @@
         </div>
         <h2>1. Responsable del Tratamiento y Datos de Contacto</h2>
         <p>
-          Esta Política de Privacidad regula el tratamiento de datos personales realizado por <strong>Tydo</strong> (la "Aplicación", "nosotros" o "nuestro"), identificada bajo el identificador de paquete Android <code>com.tydo.app</code>.
+          Esta Política de Privacidad regula el tratamiento de datos personales realizado para la aplicación móvil <strong>Tydo</strong> (la "Aplicación", "nosotros" o "nuestro"), con identificador de paquete Android <code>com.tydo.app</code>, desarrollada y gestionada bajo la firma desarrolladora <strong>Hallitek</strong>.
         </p>
         <p>
           Tydo ha sido creada como una herramienta de productividad, bienestar digital y organización familiar orientada a adolescentes y sus familias. Nuestro principio fundacional es el respeto irrestricto por la privacidad: <strong>no vendemos datos personales, no realizamos perfilado comercial y operamos bajo un modelo freemium libre de publicidad</strong>.
         </p>
         <p>
-          Si tienes preguntas sobre esta política o deseas ejercer tus derechos de privacidad, puedes contactarnos en: <a href="mailto:privacidad@tydo.app">privacidad@tydo.app</a>.
+          Si tienes preguntas sobre esta política o deseas ejercer tus derechos de privacidad, puedes contactarnos en nuestro canal oficial: <a href="mailto:hallitek.devs@gmail.com">hallitek.devs@gmail.com</a>.
         </p>
       </section>
 
@@ -155,11 +156,14 @@
         <ul>
           <li><strong>Información de la Cuenta:</strong> Nombre de usuario o alias, dirección de correo electrónico (para autenticación con Supabase Auth), rol en la familia (Tutor o Adolescente) y avatar o foto de perfil voluntaria.</li>
           <li><strong>Datos de Productividad y Rutinas ("Mi Tiempo"):</strong> Tareas, deberes escolares, hábitos diarios, notas personales, alarmas y metas configuradas voluntariamente por el usuario.</li>
+          <li><strong>Fotografías para Transcripción Escolar (OCR con IA):</strong> Imágenes de cuadernos, libros o tareas que el usuario decide fotografiar voluntariamente dentro de la app para extraer texto mediante la API de Google Gemini AI. Dichas imágenes se transmiten de forma efímera y segura para su análisis y no se almacenan de manera permanente ni se emplean para entrenar modelos públicos.</li>
+          <li><strong>Grabaciones de Audio Personalizadas:</strong> Fragmentos de audio grabados por el usuario para personalizar alarmas motivacionales o notas de voz personales. Estos archivos se almacenan en el dispositivo del usuario.</li>
           <li><strong>Ajustes de Seguridad y PIN:</strong> PIN de seguridad de 4 dígitos creado por el tutor o adolescente para proteger cambios de configuración, el cual se almacena exclusivamente de forma cifrada en el dispositivo.</li>
         </ul>
 
         <h3>B. Datos recopilados automáticamente en el dispositivo</h3>
         <ul>
+          <li><strong>Datos de Ubicación Geográfica (GPS):</strong> Con el consentimiento explícito del usuario (permisos <code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>), la app accede a las coordenadas geográficas exclusivamente para: (1) enviar alertas inmediatas de emergencia mediante el botón de pánico SOS a los miembros del grupo familiar; (2) mostrar la última posición compartida en el mapa privado del círculo familiar; y (3) consultar el clima meteorológico local aproximado. La ubicación nunca se rastrea de forma oculta ni se comparte con redes publicitarias.</li>
           <li><strong>Estadísticas de Uso de Aplicaciones:</strong> Mediante el permiso del sistema Android <code>UsageStatsManager</code>, la app lee el tiempo que pasas en cada aplicación instalada para calcular tu balance diario de tiempo en pantalla y detectar cuándo se supera un límite establecido.</li>
           <li><strong>Nombre del Paquete Activo:</strong> Nuestro servicio en primer plano (<code>AppBlockerService</code>) monitorea el nombre técnico de la app en pantalla (ejemplo: <code>com.instagram.android</code>) con el único fin de desplegar la pantalla de bloqueo si la app está restringida en ese horario.</li>
           <li><strong>Información Técnica del Dispositivo:</strong> Modelo del teléfono, versión de Android instalada y código de idioma para asegurar compatibilidad técnica y renderizar la interfaz.</li>
@@ -185,6 +189,8 @@
           <li><strong>Entrada voluntaria del usuario:</strong> Al registrarte, crear deberes, marcar hábitos completados y ajustar tus alarmas en la interfaz.</li>
           <li><strong>APIs nativas de Android con consentimiento explícito:</strong>
             <ul>
+              <li><code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>: Solicitados mediante cuadro del sistema para enviar alertas SOS y compartir ubicación voluntaria en el mapa del círculo familiar.</li>
+              <li><code>RECORD_AUDIO</code>: Para la grabación y recorte de audios personalizados utilizados en los despertadores de la app.</li>
               <li><code>PACKAGE_USAGE_STATS</code>: Otorgado conscientemente en los Ajustes de Android por el usuario para poder calcular el tiempo de pantalla.</li>
               <li><code>FOREGROUND_SERVICE</code>: Permite que el guardián de Tydo ejecute la vigilancia local en tiempo real con una notificación visible y persistente.</li>
               <li><code>SYSTEM_ALERT_WINDOW</code>: Permite desplegar el aviso de bloqueo por encima de apps distractoras cuando expira el tiempo pactado.</li>
@@ -224,9 +230,11 @@
         <h2>5. Con Quién Compartimos la Información</h2>
         <p>Tydo aplica una política de aislamiento de datos estricta. Tus datos personales solo se comparten con:</p>
         <ul>
-          <li><strong>Tu Círculo Familiar Vinculado:</strong> Los reportes de tiempo de pantalla y solicitudes de tiempo adicional solo son visibles para el tutor que haya emparejado su cuenta con el código de invitación correspondiente.</li>
+          <li><strong>Tu Círculo Familiar Vinculado:</strong> Los reportes de tiempo de pantalla, ubicación voluntaria y solicitudes de tiempo adicional solo son visibles para los miembros autorizados que hayan emparejado su cuenta con el código de invitación correspondiente.</li>
           <li><strong>Supabase Inc. (Infraestructura en la nube):</strong> Aloja nuestra base de datos cifrada y sistema de autenticación, operando bajo acuerdos de procesamiento de datos compatibles con GDPR y estándares ISO 27001/SOC2.</li>
-          <li><strong>Google Play Store (Google LLC):</strong> Gestiona de forma segura el procesamiento de pagos de las suscripciones VIP de Control Familiar. Tydo nunca almacena números de tarjeta ni datos bancarios.</li>
+          <li><strong>Google Play Store (Google LLC):</strong> Gestiona de forma segura el procesamiento de pagos de las suscripciones y compras integradas. Hallitek nunca almacena números de tarjeta ni datos bancarios.</li>
+          <li><strong>Google Gemini AI API (Google LLC):</strong> Procesa temporalmente imágenes de apuntes escolares para reconocimiento óptico de caracteres (OCR) y evaluación de dificultad de tareas. Google no almacena permanentemente las fotos ni las utiliza para entrenar modelos de IA públicos.</li>
+          <li><strong>Open-Meteo:</strong> Consulta de pronóstico del clima con base en coordenadas geográficas aproximadas, sin transmitir identificadores personales.</li>
         </ul>
         <p>
           <strong>Nunca venderemos, alquilaremos ni compartiremos tu información</strong> con corredores de datos, agencias de marketing ni redes publicitarias de terceros.
@@ -261,8 +269,49 @@
         <ul>
           <li><strong>Datos de Cuenta y Hábitos:</strong> Se conservan mientras tu cuenta permanezca activa.</li>
           <li><strong>Historial Detallado de Uso:</strong> Las métricas minuto a minuto de uso de apps se agregan y resumen a nivel semanal/mensual, purgando los registros detallados antiguos periódicamente.</li>
-          <li><strong>Eliminación de Cuenta:</strong> Si decides eliminar tu cuenta desde <em>Ajustes &gt; Mi Perfil &gt; Eliminar Cuenta</em> o solicitándolo por correo, tus datos en la nube se eliminan de forma irreversible de nuestras bases de datos de producción. Al desinstalar la app, los datos locales se borran inmediatamente del almacenamiento del dispositivo.</li>
+          <li><strong>Historial de Ubicación SOS:</strong> Las coordenadas de emergencias enviadas se conservan temporalmente con fines de auxilio familiar y se depuran de forma periódica.</li>
+          <li><strong>Eliminación de Cuenta:</strong> Puedes eliminar tu cuenta en cualquier momento. Al hacerlo, todos tus datos en la nube se eliminan de forma permanente e irreversible de nuestras bases de datos de producción.</li>
         </ul>
+      </section>
+
+      <!-- Dedicated Section for Google Play Account Deletion Requirement -->
+      <section id="solicitud-eliminacion" class="legal-section">
+        <div class="section-header">
+          <span class="section-num">Eliminación</span>
+          <button class="copy-anchor-btn" data-target="solicitud-eliminacion" title="Copiar enlace"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg></button>
+        </div>
+        <h2>Solicitud de Eliminación de Cuenta y Datos Personales</h2>
+        <p>
+          En cumplimiento con la política de Seguridad de Datos de Google Play y las normativas de privacidad (GDPR / CCPA), cualquier usuario puede solicitar el borrado total e irreversible de su cuenta y todos los datos asociados, <strong>incluso si ya ha desinstalado la aplicación móvil</strong>.
+        </p>
+
+        <h3>Mecanismos para solicitar la eliminación:</h3>
+        <ol>
+          <li>
+            <strong>Desde la Aplicación Móvil:</strong> Dirígete a <em>Ajustes &gt; Mi Perfil &gt; Eliminar Cuenta</em> y confirma la acción con tu clave o PIN. El proceso se ejecutará de manera inmediata.
+          </li>
+          <li>
+            <strong>Desde la Web (sin necesidad de tener la app instalada):</strong> Envía un correo electrónico a nuestro equipo a:
+            <br>
+            <a href="mailto:hallitek.devs@gmail.com?subject=Solicitud%20de%20Eliminacion%20de%20Cuenta%20-%20Tydo" style="font-weight: bold; color: var(--color-primary, #10b981);">
+              📧 hallitek.devs@gmail.com
+            </a>
+            <br>
+            con el asunto <em>"Solicitud de Eliminación de Cuenta - Tydo"</em>, indicando la dirección de correo electrónico con la que te registraste en la aplicación.
+          </li>
+        </ol>
+
+        <h3>¿Qué datos se eliminan de forma permanente?</h3>
+        <ul>
+          <li>Credenciales de acceso y perfil de usuario en Supabase Auth.</li>
+          <li>Todas las tareas, deberes escolares, notas personales y registros de hábitos.</li>
+          <li>Historial de uso de aplicaciones y métricas de pantalla.</li>
+          <li>Historial de ubicaciones y alertas SOS vinculadas a tu cuenta.</li>
+          <li>Vinculaciones y registros del círculo familiar.</li>
+        </ul>
+        <p>
+          <em>Plazo de atención:</em> Las solicitudes recibidas por correo electrónico son procesadas y completadas en un plazo máximo de <strong>48 a 72 horas hábiles</strong>, enviándote un correo de confirmación una vez que la purga sea definitiva.
+        </p>
       </section>
 
       <!-- Section 8 -->
@@ -296,7 +345,7 @@
           <li><strong>Revocación del Consentimiento:</strong> Desvincular dispositivos familiares o revocar permisos de Android en cualquier momento desde los ajustes del sistema.</li>
         </ul>
         <p>
-          Para ejercer cualquiera de estos derechos, puedes escribirnos a <a href="mailto:privacidad@tydo.app">privacidad@tydo.app</a> con el asunto <em>"Ejercicio de Derechos ARCO"</em>. Responderemos en un plazo máximo de 15 días hábiles sin costo alguno.
+          Para ejercer cualquiera de estos derechos, puedes escribirnos a <a href="mailto:hallitek.devs@gmail.com">hallitek.devs@gmail.com</a> con el asunto <em>"Ejercicio de Derechos ARCO - Tydo"</em>. Responderemos en un plazo máximo de 15 días hábiles sin costo alguno.
         </p>
       </section>
 
@@ -353,8 +402,8 @@
         <h2>13. Información de Contacto</h2>
         <p>Para cualquier duda, comentario o solicitud relacionada con esta política:</p>
         <ul>
-          <li><strong>Correo de Privacidad:</strong> <a href="mailto:privacidad@tydo.app">privacidad@tydo.app</a></li>
-          <li><strong>Atención al Cliente:</strong> <a href="mailto:soporte@tydo.app">soporte@tydo.app</a></li>
+          <li><strong>Desarrollador Responsable:</strong> Hallitek</li>
+          <li><strong>Correo Oficial de Contacto y Privacidad:</strong> <a href="mailto:hallitek.devs@gmail.com">hallitek.devs@gmail.com</a></li>
           <li><strong>Aplicación:</strong> Tydo (Android <code>com.tydo.app</code>)</li>
         </ul>
       </section>
@@ -429,15 +478,15 @@
       <div>
         <div class="footer-title">Contacto &amp; Soporte</div>
         <ul class="footer-links">
-          <li><a href="mailto:privacidad@tydo.app">privacidad@tydo.app</a></li>
-          <li><a href="mailto:soporte@tydo.app">soporte@tydo.app</a></li>
+          <li><a href="mailto:hallitek.devs@gmail.com">hallitek.devs@gmail.com</a></li>
+          <li><a href="#solicitud-eliminacion">Eliminación de Cuenta</a></li>
           <li><a href="https://github.com/niltontk/tydo-docs" target="_blank" rel="noopener">Repositorio en GitHub</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; 2026 Tydo App. Todos los derechos reservados.</span>
+      <span>&copy; 2026 Hallitek — Tydo App. Todos los derechos reservados.</span>
       <span>Alojado en GitHub Pages de forma segura e inmutable.</span>
     </div>
   </footer>
