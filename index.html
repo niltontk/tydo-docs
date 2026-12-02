@@ -163,7 +163,7 @@
 
         <h3>B. Datos recopilados automáticamente en el dispositivo</h3>
         <ul>
-          <li><strong>Datos de Ubicación Geográfica (GPS):</strong> Con el consentimiento explícito del usuario (permisos <code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>), la app accede a las coordenadas geográficas exclusivamente para: (1) enviar alertas inmediatas de emergencia mediante el botón de pánico SOS a los miembros del grupo familiar; (2) mostrar la última posición compartida en el mapa privado del círculo familiar; y (3) consultar el clima meteorológico local aproximado. La ubicación nunca se rastrea de forma oculta ni se comparte con redes publicitarias.</li>
+          <li><strong>Datos de Ubicación Aproximada (Clima):</strong> Con el consentimiento explícito del usuario en primer plano (permisos <code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>), la app consulta tus coordenadas únicamente para obtener el pronóstico meteorológico local cuando lo solicitas. La ubicación nunca se rastrea en segundo plano, nunca se comparte con el círculo familiar ni con redes publicitarias.</li>
           <li><strong>Estadísticas de Uso de Aplicaciones:</strong> Mediante el permiso del sistema Android <code>UsageStatsManager</code>, la app lee el tiempo que pasas en cada aplicación instalada para calcular tu balance diario de tiempo en pantalla y detectar cuándo se supera un límite establecido.</li>
           <li><strong>Nombre del Paquete Activo:</strong> Nuestro servicio en primer plano (<code>AppBlockerService</code>) monitorea el nombre técnico de la app en pantalla (ejemplo: <code>com.instagram.android</code>) con el único fin de desplegar la pantalla de bloqueo si la app está restringida en ese horario.</li>
           <li><strong>Información Técnica del Dispositivo:</strong> Modelo del teléfono, versión de Android instalada y código de idioma para asegurar compatibilidad técnica y renderizar la interfaz.</li>
@@ -189,10 +189,11 @@
           <li><strong>Entrada voluntaria del usuario:</strong> Al registrarte, crear deberes, marcar hábitos completados y ajustar tus alarmas en la interfaz.</li>
           <li><strong>APIs nativas de Android con consentimiento explícito:</strong>
             <ul>
-              <li><code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>: Solicitados mediante cuadro del sistema para enviar alertas SOS y compartir ubicación voluntaria en el mapa del círculo familiar.</li>
-              <li><code>RECORD_AUDIO</code>: Para la grabación y recorte de audios personalizados utilizados en los despertadores de la app.</li>
+              <li><code>ACCESS_FINE_LOCATION</code> y <code>ACCESS_COARSE_LOCATION</code>: Solicitados en primer plano mediante cuadro del sistema exclusivamente para consultar el clima meteorológico local aproximado.</li>
+              <li><code>RECORD_AUDIO</code>: Para la grabación y recorte de audios personalizados utilizados en los despertadores y notas de voz de la app.</li>
               <li><code>PACKAGE_USAGE_STATS</code>: Otorgado conscientemente en los Ajustes de Android por el usuario para poder calcular el tiempo de pantalla.</li>
-              <li><code>FOREGROUND_SERVICE</code>: Permite que el guardián de Tydo ejecute la vigilancia local en tiempo real con una notificación visible y persistente.</li>
+              <li><code>AccessibilityService</code> (Servicio de Accesibilidad, opcional): Activado únicamente tras aceptar nuestra Divulgación Destacada dentro de la app. Escucha exclusivamente eventos de cambio de ventana (<code>typeWindowStateChanged</code>) para detectar la app en primer plano y aplicar en tiempo real el bloqueo de apps, límites diarios y protección de ajustes. Nunca lee texto en pantalla, chats, contraseñas ni pulsaciones de teclado.</li>
+              <li><code>FOREGROUND_SERVICE</code>: Permite que el guardián de Tydo ejecute el bloqueo de apps y el temporizador Pomodoro en primer plano con una notificación visible y persistente.</li>
               <li><code>SYSTEM_ALERT_WINDOW</code>: Permite desplegar el aviso de bloqueo por encima de apps distractoras cuando expira el tiempo pactado.</li>
             </ul>
           </li>
@@ -230,7 +231,7 @@
         <h2>5. Con Quién Compartimos la Información</h2>
         <p>Tydo aplica una política de aislamiento de datos estricta. Tus datos personales solo se comparten con:</p>
         <ul>
-          <li><strong>Tu Círculo Familiar Vinculado:</strong> Los reportes de tiempo de pantalla, ubicación voluntaria y solicitudes de tiempo adicional solo son visibles para los miembros autorizados que hayan emparejado su cuenta con el código de invitación correspondiente.</li>
+          <li><strong>Tu Círculo Familiar Vinculado:</strong> Los reportes de progreso de deberes, hábitos, evidencias de aprobación y uso de apps (según los controles de privacidad que cada miembro active) solo son visibles para los miembros autorizados que hayan emparejado su cuenta con el código de invitación correspondiente.</li>
           <li><strong>Supabase Inc. (Infraestructura en la nube):</strong> Aloja nuestra base de datos cifrada y sistema de autenticación, operando bajo acuerdos de procesamiento de datos compatibles con GDPR y estándares ISO 27001/SOC2.</li>
           <li><strong>Google Play Store (Google LLC):</strong> Gestiona de forma segura el procesamiento de pagos de las suscripciones y compras integradas. Hallitek nunca almacena números de tarjeta ni datos bancarios.</li>
           <li><strong>Google Gemini AI API (Google LLC):</strong> Procesa temporalmente imágenes de apuntes escolares para reconocimiento óptico de caracteres (OCR) y evaluación de dificultad de tareas. Google no almacena permanentemente las fotos ni las utiliza para entrenar modelos de IA públicos.</li>
@@ -269,7 +270,6 @@
         <ul>
           <li><strong>Datos de Cuenta y Hábitos:</strong> Se conservan mientras tu cuenta permanezca activa.</li>
           <li><strong>Historial Detallado de Uso:</strong> Las métricas minuto a minuto de uso de apps se agregan y resumen a nivel semanal/mensual, purgando los registros detallados antiguos periódicamente.</li>
-          <li><strong>Historial de Ubicación SOS:</strong> Las coordenadas de emergencias enviadas se conservan temporalmente con fines de auxilio familiar y se depuran de forma periódica.</li>
           <li><strong>Eliminación de Cuenta:</strong> Puedes eliminar tu cuenta en cualquier momento. Al hacerlo, todos tus datos en la nube se eliminan de forma permanente e irreversible de nuestras bases de datos de producción.</li>
         </ul>
       </section>
@@ -306,7 +306,7 @@
           <li>Credenciales de acceso y perfil de usuario en Supabase Auth.</li>
           <li>Todas las tareas, deberes escolares, notas personales y registros de hábitos.</li>
           <li>Historial de uso de aplicaciones y métricas de pantalla.</li>
-          <li>Historial de ubicaciones y alertas SOS vinculadas a tu cuenta.</li>
+          <li>Evidencias fotográficas de tareas, diario personal, audios y configuraciones vinculadas a tu cuenta.</li>
           <li>Vinculaciones y registros del círculo familiar.</li>
         </ul>
         <p>
